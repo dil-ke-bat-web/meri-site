@@ -1,75 +1,182 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>दिल की बातें</title>
-<style>
-:root{--rose:#c94f78;--ink:#432b38;--soft:#fff1f5}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff7fa,#fce5ed);line-height:1.6}
-header{padding:42px 18px 34px;text-align:center;background:radial-gradient(circle at top,#fff 0,#ffe5ee 68%,#fbd6e3 100%)}
-h1{font-size:clamp(2rem,8vw,3.2rem);margin:0;color:#a83260}
-header p{margin:8px auto 0;max-width:560px}
-main{max-width:900px;margin:auto;padding:20px 16px 50px}
-section{background:#ffffffd9;border:1px solid #f4cbd9;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #8c3c5810}
-h2{margin:0 0 10px;color:#a83260;font-size:1.35rem}
-textarea,input{width:100%;font:inherit;border:1px solid #e8b7c8;border-radius:12px;padding:12px;background:#fff}
-textarea{min-height:110px;resize:vertical}
-button{border:0;border-radius:999px;padding:11px 18px;background:var(--rose);color:white;font:inherit;font-weight:650;cursor:pointer;margin-top:10px}
-button.secondary{background:#f8e1e9;color:#8e3154}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.post{border-top:1px solid #f3d5df;padding:14px 0;white-space:pre-wrap}
-.post img{max-width:100%;max-height:360px;display:block;margin-top:10px;border-radius:14px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.plan{border:1px solid #efc4d3;border-radius:16px;padding:16px;background:#fff8fb}
-.price{font-size:1.7rem;font-weight:800;color:#a83260}
-.note{font-size:.9rem;color:#765967}
-footer{text-align:center;padding:24px;color:#80576a}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjan Se Baat Kare - Random Chat & Dil Ki Baatein Online</title>
+  <meta name="description" content="Anjan logo se random baat karna hai? Dil ki baatein karein bina kisi jhanjhat ke. Naye dosto se online chat aur dil ki baat share karein." />
+  <meta name="keywords" content="anjan se baat karna hai, random chat hindi, anjan logo se baat kare, dil ki baatein, online stranger chat, random baat karna hai" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: linear-gradient(135deg, #fff0f5, #ffe4e1); color: #333; line-height: 1.6; padding-bottom: 50px; }
+    header { background: linear-gradient(90deg, #ff4b7d, #ff758c); color: white; text-align: center; padding: 30px 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    header h1 { font-size: 2rem; margin-bottom: 8px; }
+    header p { font-size: 0.95rem; opacity: 0.95; }
+    .container { max-width: 850px; margin: 20px auto; padding: 0 15px; }
+    .card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 22px; box-shadow: 0 5px 15px rgba(255, 75, 125, 0.1); }
+    h2 { color: #e63968; margin-bottom: 14px; font-size: 1.3rem; border-bottom: 2px solid #ffe4e1; padding-bottom: 8px; }
+    .timer-bar { background: #fff3cd; color: #856404; padding: 10px 14px; border-radius: 8px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border: 1px solid #ffeeba; font-size: 0.95rem; }
+    .chat-box { height: 250px; overflow-y: auto; border: 1px solid #f0c0cb; border-radius: 10px; padding: 14px; background: #fffafa; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 80%; padding: 10px 14px; border-radius: 15px; font-size: 0.95rem; }
+    .msg.admin { background: #ffe4ec; color: #333; align-self: flex-start; border-bottom-left-radius: 2px; }
+    .msg.user { background: #ff4b7d; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .chat-input-area { display: flex; gap: 8px; }
+    .chat-input-area input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+    .btn { background: #ff4b7d; color: white; border: none; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.95rem; }
+    .btn:disabled { background: #ccc; cursor: not-allowed; }
+    textarea { width: 100%; height: 85px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: none; font-size: 1rem; margin-bottom: 10px; }
+    .post-item { background: #fff5f8; padding: 14px; border-radius: 10px; margin-top: 12px; border-left: 4px solid #ff4b7d; }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 15px; }
+    .plan-card { border: 2px solid #ffd1dc; border-radius: 12px; padding: 18px; text-align: center; background: #fff; }
+    .plan-card.popular { border-color: #ff4b7d; background: #fff7f9; }
+    .price { font-size: 1.9rem; font-weight: bold; color: #ff4b7d; margin: 8px 0; }
+    .plan-features { list-style: none; margin: 14px 0; font-size: 0.9rem; color: #555; }
+    .plan-features li { margin-bottom: 6px; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 1000; }
+    .modal-content { background: white; padding: 24px; border-radius: 15px; max-width: 380px; width: 90%; text-align: center; position: relative; }
+    .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.6rem; cursor: pointer; color: #888; }
+    .upi-box { background: #f4f4f4; padding: 12px; border-radius: 8px; font-weight: bold; margin: 14px 0; border: 1px dashed #ff4b7d; user-select: all; }
+    footer { text-align: center; margin-top: 25px; color: #777; font-size: 0.85rem; }
+  </style>
 </head>
 <body>
-<header>
-  <div style="font-size:2rem">💗</div>
-  <h1>दिल की बातें</h1>
-  <p>कुछ एहसास, कुछ यादें और दिल से निकले अल्फ़ाज़।<br>यहाँ अपनी बात कहिए — प्यार और सम्मान के साथ।</p>
-</header>
-<main>
-  <section>
-    <h2>अपनी बात लिखें ✍️</h2>
-    <textarea id="message" placeholder="आज दिल में क्या है? यहाँ लिखें..."></textarea>
-    <label for="photo" class="note">फोटो जोड़ें (वैकल्पिक)</label>
-    <input id="photo" type="file" accept="image/*">
-    <div class="actions"><button id="publish">पोस्ट जोड़ें</button><button class="secondary" id="clear">लिखाई साफ़ करें</button></div>
-    <p class="note">यह शुरुआती डेमो है। पोस्ट अभी सिर्फ इसी ब्राउज़र में दिखती हैं; सार्वजनिक वेबसाइट पर अपने-आप अपलोड नहीं होतीं।</p>
-  </section>
-  <section>
-    <h2>दिल से लिखी बातें 💌</h2>
-    <div id="posts"><p class="note">आपकी पहली पोस्ट यहाँ दिखाई देगी।</p></div>
-  </section>
-  <section>
-    <h2>Premium सदस्यता ✨</h2>
-    <div class="plans">
-      <div class="plan"><strong>Basic</strong><div class="price">₹29</div><span class="note">प्रति माह · प्रस्तावित प्लान</span></div>
-      <div class="plan"><strong>Special</strong><div class="price">₹49</div><span class="note">प्रति माह · प्रस्तावित प्लान</span></div>
-      <div class="plan"><strong>VIP</strong><div class="price">₹99</div><span class="note">प्रति माह · प्रस्तावित प्लान</span></div>
+
+  <header>
+    <h1>💗 दिल की बातें (Random Chat)</h1>
+    <p>अनजान लोगों से बात करें — कुछ एहसास, कुछ यादें और दिल से निकले अल्फ़ाज़।</p>
+  </header>
+
+  <div class="container">
+    <div class="card" id="chatSection">
+      <h2>💬 अनजान से सीधा बात करें (Live Chat)</h2>
+      <div class="timer-bar">
+        <span>⏳ फ्री चैट समय शेष:</span>
+        <span id="timerDisplay">02:00</span>
+      </div>
+      <div class="chat-box" id="chatBox">
+        <div class="msg admin">नमस्ते! 👋 दिल की बातें में आपका स्वागत है। आप मुझसे या किसी भी अनजान दोस्त से यहाँ बात कर सकते हैं। कहिए, आज मन में क्या चल रहा है?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="यहाँ अपना मैसेज लिखें..." onkeypress="handleKeyPress(event)" />
+        <button class="btn" id="sendBtn" onclick="sendMessage()">भेजें ➤</button>
+      </div>
+      <p id="lockNotice" style="color: #d9534f; font-size: 0.9rem; margin-top: 10px; display: none; font-weight: bold;">
+        ⚠️ आपका फ्री समय समाप्त हो गया है! आगे बात जारी रखने के लिए नीचे से कोई भी प्लान चुनें।
+      </p>
     </div>
-    <p class="note">पेमेंट अभी चालू नहीं है। असली पेमेंट शुरू करने से पहले अभिभावक की मदद, KYC, सुरक्षा और पेमेंट प्रदाता की शर्तें पूरी करनी होंगी।</p>
-  </section>
-</main>
-<footer>दिल की बातें ❤️ · अपनी और दूसरों की निजता का सम्मान करें</footer>
-<script>
-const message=document.getElementById('message'), photo=document.getElementById('photo'), posts=document.getElementById('posts');
-document.getElementById('publish').addEventListener('click',()=>{
- const text=message.value.trim(), file=photo.files[0];
- if(!text && !file){alert('पहले कुछ लिखें या फोटो चुनें।');return;}
- if(posts.querySelector('.note')) posts.innerHTML='';
- const item=document.createElement('article'); item.className='post';
- if(text){const p=document.createElement('div');p.textContent=text;item.appendChild(p);}
- if(file){const img=document.createElement('img');img.alt='आपकी चुनी हुई फोटो';img.src=URL.createObjectURL(file);item.appendChild(img);}
- posts.prepend(item); message.value='';photo.value='';
-});
-document.getElementById('clear').addEventListener('click',()=>{message.value='';photo.value='';});
-</script>
-</body>
-</html>
+
+    <div class="card" id="plansSection">
+      <h2>✨ Premium सदस्यता (अनलिमिटेड बात करें)</h2>
+      <p style="font-size: 0.9rem; color: #555;">बिना किसी रुकावट और टाइमर के अनजान दोस्तों और एडमिन से सीधे बात करने के लिए प्लान चुनें:</p>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <h3>Basic प्लान</h3>
+          <div class="price">₹29</div>
+          <p style="font-size: 0.85rem; color: #777;">प्रति माह</p>
+          <ul class="plan-features">
+            <li>✔ 30 मिनट रैंडम चैट</li>
+            <li>✔ प्राइवेट मैसेज सुविधा</li>
+            <li>✔ कोई विज्ञापन नहीं</li>
+          </ul>
+          <button class="btn" style="width: 100%;" onclick="openPayment('Basic प्लान', 29)">अभी खरीदें (₹29)</button>
+        </div>
+        <div class="plan-card popular">
+          <span style="background: #ff4b7d; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem;">सबसे लोकप्रिय</span>
+          <h3 style="margin-top: 8px;">Special प्लान</h3>
+          <div class="price">₹49</div>
+          <p style="font-size: 0.85rem; color: #777;">प्रति माह</p>
+          <ul class="plan-features">
+            <li>✔ अनलिमिटेड रैंडम चैट</li>
+            <li>✔ एडमिन से सीधी बात</li>
+            <li>✔ स्पेशल प्रोफ़ाइल बैज</li>
+          </ul>
+          <button class="btn" style="width: 100%;" onclick="openPayment('Special प्लान', 49)">अभी खरीदें (₹49)</button>
+        </div>
+        <div class="plan-card">
+          <h3>VIP प्लान</h3>
+          <div class="price">₹99</div>
+          <p style="font-size: 0.85rem; color: #777;">प्रति माह</p>
+          <ul class="plan-features">
+            <li>✔ 24/7 VIP चैट एक्सेस</li>
+            <li>✔ ऑडियो और डायरेक्ट चैट</li>
+            <li>✔ टॉप प्रायोरिटी सपोर्ट</li>
+          </ul>
+          <button class="btn" style="width: 100%;" onclick="openPayment('VIP प्लान', 99)">अभी खरीदें (₹99)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✍️ अपनी दिल की बात लिखें</h2>
+      <textarea id="postText" placeholder="यहाँ अपनी शायरी, एहसास या दिल की बात लिखें..."></textarea>
+      <button class="btn" onclick="addPost()">पोस्ट जोड़ें</button>
+      <div id="postsList" style="margin-top: 18px;">
+        <div class="post-item">
+          <p>"कभी-कभी किसी अनजान से बात करके मन बहुत हल्का हो जाता है..."</p>
+          <small style="color: #888;">— एडमिन द्वारा पोस्ट किया गया</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closePayment()">&times;</span>
+      <h2 style="border: none; margin-bottom: 5px;">💳 पेमेंट पूरा करें</h2>
+      <p id="selectedPlanText" style="font-weight: bold; color: #333;"></p>
+      <p style="font-size: 0.9rem; color: #555; margin-top: 10px;">
+        नीचे दी गई UPI ID पर PhonePe, Google Pay या Paytm से पेमेंट करें:
+      </p>
+      <div class="upi-box" id="upiIdDisplay">आपकी-upi-id@oksbi</div>
+      <button class="btn" style="background: #28a745; width: 100%; margin-bottom: 10px;" onclick="confirmPayment()">
+        ✅ मैंने पेमेंट कर दिया है (चैट अनलॉक करें)
+      </button>
+      <p style="font-size: 0.8rem; color: #777;">पेमेंट करने के बाद ऊपर बटन दबाएं, आपका टाइमर हट जाएगा।</p>
+    </div>
+  </div>
+
+  <footer>
+    दिल की बातें ❤ · अनजान से बात करें · अपनी और दूसरों की निजता का सम्मान करें
+  </footer>
+
+  <script>
+    let timeLeft = 120;
+    let isPaid = false;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const lockNotice = document.getElementById('lockNotice');
+
+    const countdown = setInterval(() => {
+      if (isPaid) {
+        timerDisplay.innerText = "UNLIMITED (VIP)";
+        timerDisplay.style.color = "green";
+        clearInterval(countdown);
+        return;
+      }
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        timerDisplay.innerText = "00:00 (समाप्त)";
+        chatInput.disabled = true;
+        sendBtn.disabled = true;
+        lockNotice.style.display = "block";
+        openPayment('Special प्लान', 49);
+      } else {
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        timerDisplay.innerText = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      }
+    }, 1000);
+
+    const autoReplies = [
+      "जी बिल्कुल, मैं आपकी बात सुन रहा हूँ। आगे बताइए...",
+      "आप कहाँ से बात कर रहे हैं?",
+      "यह जानकर अच्छा लगा। और क्या चल रहा है ज़िंदगी में?",
+      "आप बेझिझक अपने दिल की बात यहाँ कह सकते हैं।",
+      "क्या आप किसी खास विषय पर बात करना चाहते हैं?"
+    ];
+
+    function sendMessage() {
+    
